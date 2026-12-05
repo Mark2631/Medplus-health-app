@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user profile and active Med+ workspace/surface preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "activeInstitutionId": { "type": "string" },
+        "activeRole": { "type": "string", "enum": ["CLINICIAN", "NURSE", "RECEPTIONIST", "PHARMACIST", "ADMIN"] },
+        "activeSurface": { "type": "string", "enum": ["INSTITUTION", "PATIENT"] },
+        "accountType": { "type": "string", "enum": ["INSTITUTION", "INDIVIDUAL"] },
+        "activePatientId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "email", "activeRole", "activeSurface", "createdAt", "updatedAt"]
+    },
+    "Institution": {
+      "title": "Institution",
+      "description": "A private clinic or mid-tier hospital using Med+ for between-visit care coordination.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "county": { "type": "string" },
+        "facilityTier": { "type": "string", "enum": ["PRIVATE_CLINIC", "MID_TIER_HOSPITAL", "SPECIALIST_CENTRE"] },
+        "bedCount": { "type": "integer" },
+        "registrationCode": { "type": "string" },
+        "phoneSupport": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "name", "county", "facilityTier", "bedCount", "registrationCode", "createdAt", "updatedAt"]
+    },
+    "PatientRecord": {
+      "title": "PatientRecord",
+      "description": "Patient demographic and chronic condition profile scoped to an institution.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "institutionId": { "type": "string" },
+        "clinicFileNumber": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "yearOfBirth": { "type": "integer" },
+        "sex": { "type": "string", "enum": ["FEMALE", "MALE", "OTHER"] },
+        "chronicConditions": { "type": "array" },
+        "consentToCoordinate": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "institutionId", "clinicFileNumber", "fullName", "phone", "yearOfBirth", "sex", "chronicConditions", "consentToCoordinate", "createdAt", "updatedAt"]
+    },
+    "Encounter": {
+      "title": "Encounter",
+      "description": "Append-only consultation encounter with explicit clinician sign-off and nurse release state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "institutionId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "clinicianName": { "type": "string" },
+        "clinicianRole": { "type": "string", "enum": ["CLINICIAN", "NURSE"] },
+        "visitType": { "type": "string", "enum": ["CHRONIC_FOLLOW_UP", "CONSULTATION", "MEDICATION_REVIEW"] },
+        "chiefComplaint": { "type": "string" },
+        "clinicianNote": { "type": "string" },
+        "patientSummary": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "SIGNED"] },
+        "releaseState": { "type": "string", "enum": ["INTERNAL_ONLY", "RELEASED_TO_PATIENT"] },
+        "releasedByName": { "type": "string" },
+        "signedAt": { "type": "string", "format": "date-time" },
+        "releasedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "institutionId", "patientId", "patientName", "clinicianName", "clinicianRole", "visitType", "chiefComplaint", "clinicianNote", "patientSummary", "status", "releaseState", "createdAt", "updatedAt"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Clinician-authored prescription record with explicit release state for patient visibility.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "institutionId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "encounterId": { "type": "string" },
+        "medicationName": { "type": "string" },
+        "dosage": { "type": "string" },
+        "frequency": { "type": "string" },
+        "durationDays": { "type": "integer" },
+        "instructions": { "type": "string" },
+        "prescribedBy": { "type": "string" },
+        "releaseState": { "type": "string", "enum": ["INTERNAL_ONLY", "RELEASED_TO_PATIENT"] },
+        "releasedByName": { "type": "string" },
+        "releasedAt": { "type": "string", "format": "date-time" },
+        "activeFlag": { "type": "boolean" },
+        "renewalStatus": { "type": "string", "enum": ["NONE", "REQUESTED", "APPROVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "institutionId", "patientId", "encounterId", "medicationName", "dosage", "frequency", "durationDays", "instructions", "prescribedBy", "releaseState", "activeFlag", "createdAt", "updatedAt"]
+    },
+    "FollowUpTask": {
+      "title": "FollowUpTask",
+      "description": "Operational follow-up task assigned to clinic staff with explicit completion and release states.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "institutionId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "encounterId": { "type": "string" },
+        "title": { "type": "string" },
+        "instructions": { "type": "string" },
+        "assignedRole": { "type": "string", "enum": ["NURSE", "CLINICIAN", "PHARMACIST", "RECEPTIONIST"] },
+        "dueDateEpochMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "COMPLETED"] },
+        "releaseState": { "type": "string", "enum": ["INTERNAL_ONLY", "RELEASED_TO_PATIENT"] },
+        "completionNote": { "type": "string" },
+        "completedByName": { "type": "string" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "institutionId", "patientId", "patientName", "title", "instructions", "assignedRole", "dueDateEpochMs", "status", "releaseState", "createdAt", "updatedAt"]
+    },
+    "MedicationLog": {
+      "title": "MedicationLog",
+      "description": "Patient-reported medication adherence event reviewed by pharmacy or nursing staff.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "institutionId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "prescriptionId": { "type": "string" },
+        "medicationName": { "type": "string" },
+        "adherenceStatus": { "type": "string", "enum": ["TAKEN", "SKIPPED", "PARTIAL"] },
+        "patientNote": { "type": "string" },
+        "reportedSource": { "type": "string", "enum": ["PATIENT_REPORTED"] },
+        "reviewState": { "type": "string", "enum": ["PENDING_REVIEW", "REVIEWED"] },
+        "reviewedByName": { "type": "string" },
+        "reviewNote": { "type": "string" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "institutionId", "patientId", "patientName", "prescriptionId", "medicationName", "adherenceStatus", "patientNote", "reportedSource", "reviewState", "createdAt", "updatedAt"]
+    },
+    "CareMessage": {
+      "title": "CareMessage",
+      "description": "Care coordination message between patient and authorised clinic staff.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "institutionId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "senderType": { "type": "string", "enum": ["PATIENT", "STAFF"] },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["PATIENT", "NURSE", "CLINICIAN", "PHARMACIST", "RECEPTIONIST"] },
+        "body": { "type": "string" },
+        "inboxState": { "type": "string", "enum": ["NEEDS_RESPONSE", "RESPONDED", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "institutionId", "patientId", "patientName", "senderType", "senderName", "senderRole", "body", "inboxState", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled between-visit follow-up appointment shared across clinic and patient.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "institutionId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "clinicianName": { "type": "string" },
+        "reason": { "type": "string" },
+        "scheduledAtEpochMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["SCHEDULED", "CONFIRMED", "CHECKED_IN", "COMPLETED", "CANCELLED"] },
+        "patientConfirmed": { "type": "boolean" },
+        "bookedBy": { "type": "string", "enum": ["STAFF", "PATIENT"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "institutionId", "patientId", "patientName", "clinicianName", "reason", "scheduledAtEpochMs", "status", "patientConfirmed", "createdAt", "updatedAt"]
+    },
+    "CareReminder": {
+      "title": "CareReminder",
+      "description": "Personal medication, checkup, diet, or exercise coordination reminder for an individual.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "institutionId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["MEDICATION", "CHECKUP", "DIET_ROUTINE", "EXERCISE"] },
+        "timeLabel": { "type": "string" },
+        "enabledFlag": { "type": "boolean" },
+        "completedToday": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "institutionId", "patientId", "title", "category", "timeLabel", "enabledFlag", "completedToday", "createdAt", "updatedAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable append-only audit trail entry recording every coordination action.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "institutionId": { "type": "string" },
+        "patientId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["PATIENT", "CLINICIAN", "NURSE", "RECEPTIONIST", "PHARMACIST", "ADMIN"] },
+        "actionType": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "institutionId", "actorName", "actorRole", "actionType", "entityType", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Per-user account profile and active surface/role state."
+    },
+    "/institutions/{institutionId}": {
+      "schema": { "$ref": "#/entities/Institution" },
+      "description": "Clinic or hospital institution workspace metadata."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/PatientRecord" },
+      "description": "Patients registered under an institution."
+    },
+    "/encounters/{encounterId}": {
+      "schema": { "$ref": "#/entities/Encounter" },
+      "description": "Append-only consultation encounters with explicit release states."
+    },
+    "/prescriptions/{prescriptionId}": {
+      "schema": { "$ref": "#/entities/Prescription" },
+      "description": "Clinician-authored prescriptions linked to encounters."
+    },
+    "/follow_ups/{followUpId}": {
+      "schema": { "$ref": "#/entities/FollowUpTask" },
+      "description": "Operational follow-up tasks tracked to completion."
+    },
+    "/medication_logs/{logId}": {
+      "schema": { "$ref": "#/entities/MedicationLog" },
+      "description": "Patient-reported medication logs reviewed by staff."
+    },
+    "/care_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CareMessage" },
+      "description": "Care coordination messages between patients and clinic staff."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Scheduled follow-up appointments."
+    },
+    "/care_reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/CareReminder" },
+      "description": "Medication, checkup, and routine reminders for individual patients."
+    },
+    "/audit_logs/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Immutable append-only audit log for every coordination action."
+    }
+  }
+}

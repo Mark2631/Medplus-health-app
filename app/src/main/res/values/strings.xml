@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Med+</string>
+    <string name="app_tagline">Care Coordination Platform</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="non_emergency_notice">For medical emergencies, call emergency services or visit the nearest health facility. Med+ supports between-visit coordination only and never makes clinical decisions.</string>
+    <string name="patient_honesty_notice">Only encounters, summaries, and prescriptions explicitly released by your care team appear here.</string>
+    <string name="routine_coordination_notice">These general wellness, diet, and movement routines support your daily plan alongside your clinician\'s instructions. Always confirm specific changes with your clinic.</string>
+    <string name="demo_mode_notice">Interactive Demo Mode — Exploring sample clinic &amp; patient coordination data locally. Sign in with Google to save live records.</string>
+</resources>

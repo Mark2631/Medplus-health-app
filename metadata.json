@@ -1,0 +1,6 @@
+{
+  "name": "Med+",
+  "description": "Care coordination platform connecting private clinics and patients between consultations with role-based work queues, explicit release states, follow-up tracking, and append-only audit logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
